@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>wptest</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="animate-tiles">
+
+<div id="loading-screen">
+    <div id="loader-text">Welcome!</div>
+</div>
+
+<div class="viewport-wrapper">
+  <div id="toast"><img src="settings.png" width="20"> <span id="toast-msg"></span></div>
+  
+  <div id="image-viewer" class="screen-layer enter-right">
+    <div class="viewer-content-wrapper">
+        <img id="full-img" src="">
+        <div id="image-caption" class="viewer-caption"></div>
+    </div>
+  </div>
+
+  <div id="video-viewer" class="screen-layer enter-right">
+    <div class="viewer-content-wrapper">
+        <video id="full-video" playsinline webkit-playsinline></video>
+        <div id="video-caption" class="viewer-caption"></div>
+    </div>
+  </div>
+
+  <div id="player-interface" class="screen-layer enter-right">
+      <div class="hub-title small-title">now playing</div>
+      <div class="cover-art" id="player-cover"></div>
+      <div class="song-info">
+          <h2 id="player-song-title">Song Title</h2>
+      </div>
+      <div class="player-controls">
+          <button class="player-btn" onclick="animateBtn(this); prevSong()"><img src="last.png"></button>
+          <button class="player-btn" onclick="animateBtn(this); togglePlay()"><img src="play.png" id="play-pause-icon"></button>
+          <button class="player-btn" onclick="animateBtn(this); nextSong()"><img src="next.png"></button>
+      </div>
+  </div>
+
+  <div class="status-bar">
+    <div class="status-left"><img src="network.png" onerror="this.style.display='none'"></div>
+    <div class="status-right"><img src="battery.png"><span id="clock-text">--:--</span></div>
+  </div>
+
+  <div class="screen-layer start-screen active-screen" id="home-grid">
+    <div class="tile pos-profile" onclick="navigateTo('about')" style="--i:1">
+        <div class="full-image" style="background-image: url('profile.png');"></div>
+        <div class="tile-label">about</div>
+    </div>
+    <div class="tile" onclick="showToast('step outside lil bro')" style="--i:2">
+        <div class="centered-content"><img src="reddit.png"></div>
+        <div class="tile-label-small">Reddit</div>
+    </div>
+    <div class="tile" onclick="navigateTo('settings')" style="--i:3">
+        <div class="centered-content"><img src="settings.png"></div>
+        <div class="tile-label-small">Settings</div>
+    </div>
+    <div class="tile" onclick="showToast('who the hell even uses facebook rn')" style="--i:4">
+        <div class="centered-content"><img src="facebook.png"></div>
+        <div class="tile-label-small">Facebook</div>
+    </div>
+    <div class="tile" onclick="openVideo('https://file.garden/acv9q-ww3CLdG7_y/wp/leon.mp4', 'get leon rolled')" style="--i:5">
+        <div class="centered-content"><img src="calc.png"></div>
+        <div class="tile-label-small">Calculator</div>
+    </div>
+    
+    <div class="tile pos-photos" onclick="navigateTo('photos')" style="--i:6">
+        <div class="photo-display" id="photo-bg" style="background-image: url('1.png');"></div>
+        <div class="tile-label">photos</div>
+    </div>
+    <div class="tile pos-music-new" onclick="navigateTo('music-hub')" style="--i:7">
+        <div class="centered-content"><img src="music.png"></div>
+        <div class="tile-label">music</div>
+    </div>
+
+    <div class="tile wide-home-tile" onclick="navigateTo('other-stuff')" style="--i:8">
+        <video class="bg-video" src="https://file.garden/acv9q-ww3CLdG7_y/wp/persona.mp4" autoplay loop muted playsinline></video>
+        <div class="tile-label">Other stuff</div>
+    </div>
+  </div>
+
+  <div id="photos" class="screen-layer content-panel enter-right">
+    <div class="hub-title">photos</div>
+    <div class="photo-grid">
+        <div class="photo-item" style="background-image:url('1.png')" onclick="openViewer('1.png', 'selenophile')"></div>
+        <div class="photo-item" style="background-image:url('2.png')" onclick="openViewer('2.png', 'clouds')"></div>
+        <div class="photo-item" style="background-image:url('3.png')" onclick="openViewer('3.png', 'baka')"></div>
+    </div>
+  </div>
+
+  <div id="music-hub" class="screen-layer content-panel enter-right">
+    <div class="hub-title">music</div>
+    <ul class="song-list">
+        <li class="song-item" onclick="playSong(0)">
+            <div class="song-thumb" style="background-image: url('song1.png')"></div>
+            <div class="song-name">Track 1</div>
+        </li>
+        <li class="song-item" onclick="playSong(1)">
+            <div class="song-thumb" style="background-image: url('song2.png')"></div>
+            <div class="song-name">Track 2</div>
+        </li>
+        <li class="song-item" onclick="playSong(2)">
+            <div class="song-thumb" style="background-image: url('song3.png')"></div>
+            <div class="song-name">Track 3</div>
+        </li>
+        <li class="song-item" onclick="playSong(3)">
+            <div class="song-thumb" style="background-image: url('song4.png')"></div>
+            <div class="song-name">Track 4</div>
+        </li>
+        <li class="song-item" onclick="playSong(4)">
+            <div class="song-thumb" style="background-image: url('song5.png')"></div>
+            <div class="song-name">Track 5</div>
+        </li>
+    </ul>
+  </div>
+
+  <div id="other-stuff" class="screen-layer content-panel enter-right">
+    <div class="hub-title">Other stuff</div>
+    <div class="panel-wide-tile" onclick="showToast('Coming soon!')">
+       <div class="full-image" style="background-image: url('stuff1.png');"></div>
+       <div class="tile-label">A Persona UI test</div>
+    </div>
+    <div class="panel-wide-tile" onclick="showToast('Coming soon!')">
+       <div class="full-image" style="background-image: url('stuff2.png');"></div>
+       <div class="tile-label">Soundcloud music downloader</div>
+    </div>
+  </div>
+
+  <div id="settings" class="screen-layer content-panel enter-right">
+    <div class="hub-title">settings</div>
+    <p>accent color</p>
+    <div class="color-grid">
+        <div class="color-swatch active" style="background: #1e8dd1;" onclick="setAccent('#1e8dd1', this)"></div>
+        <div class="color-swatch" style="background: #B8860B;" onclick="setAccent('#B8860B', this)"></div>
+        <div class="color-swatch" style="background: #006400;" onclick="setAccent('#006400', this)"></div>
+        <div class="color-swatch" style="background: #e51400;" onclick="setAccent('#e51400', this)"></div>
+        <div class="color-swatch" style="background: #ff0097;" onclick="setAccent('#ff0097', this)"></div>
+    </div>
+  </div>
+
+  <div id="about" class="screen-layer content-panel enter-right">
+    <div class="hub-title">about</div>
+    <p style="font-size: 1.4rem; line-height: 1.4;"> made it cuz i like it <br> <br> [UPDATE] removed some music + calculator video isn't playing due to issues on hosting site <br> <br> <br><br><br><br><br><br><br><br><br><br><br><br><br><br> PS: A persona themed website would be so cool</p>
+  </div>
+
+  <div class="bottom-nav">
+    <div class="nav-btn" onclick="handleBack()"><img src="back.png"></div>
+    <div class="nav-btn" onclick="goHome()"><img src="windows.png"></div>
+    <div class="nav-btn" onclick="showToast('it doesn\'t work dumbass')"><img src="search.png"></div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
